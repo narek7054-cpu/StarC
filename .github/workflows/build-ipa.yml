@@ -19,9 +19,9 @@ jobs:
           npx cap add ios
       - run: |
           cd ios/App
-          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR=build
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" SYMROOT=$(pwd)/build
           mkdir Payload
-          cp -r build/App.app Payload/
+          cp -r build/Release-iphoneos/App.app Payload/
           zip -r StarChat.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
